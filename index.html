@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IDLE REEF</title>
+<meta name="description" content="An ode to the 1998 underwater screen saver. The reef only comes if you do nothing.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="IDLE REEF">
+<meta property="og:description" content="An ode to the 1998 underwater screen saver. The reef only comes if you do nothing.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://saulofilho.github.io/idle-reef/media/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="src/shell.css">
+</head>
+<body>
+<div id="desk">
+  <nav id="icons" aria-label="Desktop">
+    <button data-open="display"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#c0c0c0" stroke="#000" d="M3.5 3.5h25v19h-25zM10.5 25.5h11l2 3h-15z"/><path fill="#000" d="M6 6h20v14H6z"/><path fill="#ff0" d="M12 10h7v1h2v3h-2v1h-7v-1h-2v-3h2z"/><path fill="#ff0" d="M8 10h1v1h1v3H9v1H8z"/><path fill="#000" d="M18 11h1v1h-1z"/><path fill="#f60" d="M6 18h4v2H6zM22 17h4v3h-4z"/></svg><span>Display</span></button>
+    <button data-open="log"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#008080" stroke="#000" d="M6.5 3.5h20v25h-20z"/><path fill="#fff" d="M9 7h15v18H9z"/><path stroke="#808080" d="M11 10.5h11M11 13.5h11M11 16.5h8M11 19.5h11"/><path stroke="#000" d="M4 7.5h5M4 12.5h5M4 17.5h5M4 22.5h5"/></svg><span>Visitors</span></button>
+    <button data-open="readme"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" stroke="#000" d="M6.5 3.5h14l5 5v20h-19z"/><path fill="none" stroke="#000" d="M20.5 3.5v5h5"/><path stroke="#000080" d="M9 12.5h13M9 15.5h13M9 18.5h10M9 21.5h13"/></svg><span>Read me</span></button>
+  </nav>
+
+  <section class="win" id="display" role="dialog" aria-labelledby="t-display">
+    <header><h1 id="t-display">Display Properties</h1><button class="x" data-close aria-label="Close">×</button></header>
+    <div class="tab">Screen Saver</div>
+    <div class="sheet">
+      <div id="monitor"><div class="case"><canvas id="mini" width="640" height="480" aria-label="Small preview of the reef"></canvas></div><i></i><b></b></div>
+      <fieldset><legend>Screen saver</legend>
+        <div class="row"><output class="field">Idle Reef</output><button id="preview"><u>P</u>review</button></div>
+        <div class="row"><label for="wait"><u>W</u>ait:</label><input id="wait" type="number" min="1" max="60" value="1"><span>minutes of nothing</span></div>
+        <div class="row"><label for="depth"><u>C</u>olors:</label><select id="depth"><option value="256">256 Colors</option><option value="16">High Color (16 bit)</option><option value="32">True Color (32 bit)</option></select></div>
+        <div class="row"><label class="check"><input id="sound" type="checkbox" checked> <u>S</u>ound of water</label></div>
+      </fieldset>
+      <p>Leave the mouse alone. The longer you do nothing, the better the company.</p>
+    </div>
+    <footer><button data-close class="default">OK</button></footer>
+  </section>
+
+  <section class="win" id="log" role="dialog" aria-labelledby="t-log" hidden>
+    <header><h1 id="t-log">Visitors</h1><button class="x" data-close aria-label="Close">×</button></header>
+    <div id="list"></div>
+    <div class="status"><span id="count"></span><span id="best"></span></div>
+  </section>
+
+  <section class="win" id="readme" role="dialog" aria-labelledby="t-readme" hidden>
+    <header><h1 id="t-readme">Read me - Notes</h1><button class="x" data-close aria-label="Close">×</button></header>
+    <pre tabindex="0">IDLE REEF
+=========
+
+In 1998 the best thing a computer did,
+it did when you left the room.
+
+You came back with a glass of water and
+there was a reef where the spreadsheet
+used to be. You stood there. Then you
+touched the mouse and it was over.
+
+This is that reef.
+
+- It starts by itself after a minute of
+  nothing, or press Preview.
+- The first fish comes right away. The
+  others need more nothing. The last one
+  needs ten minutes.
+- Any key, click, touch or nudge of the
+  mouse ends it.
+- Whoever you met is kept in Visitors.
+
+There is no way to win faster. Get up.
+Get some water.</pre>
+  </section>
+
+  <section class="win msg" id="gone" role="alertdialog" aria-labelledby="t-gone" aria-describedby="gone-text" hidden>
+    <header><h1 id="t-gone">Idle Reef</h1><button class="x" data-close aria-label="Close">×</button></header>
+    <div class="body"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" stroke="#000" d="M16 2.5c8 0 13.5 4.5 13.5 10.5S24 23.5 17 23.5l1 6-6-6.5C6 22 2.5 18 2.5 13 2.5 7 8 2.5 16 2.5z"/><path fill="#00f" d="M14 6h4v3h-4zM13 11h5v7h2v2h-7v-2h2v-5h-2z"/></svg><p id="gone-text"></p></div>
+    <footer><button id="again" class="default">Do nothing again</button><button data-close>OK</button></footer>
+  </section>
+
+  <div id="bar"><button id="stop"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#ff0" stroke="#000" stroke-width=".7" d="M5 5h6l3 3-3 3H5L3 9 1 11V5l2 2z"/><path d="M11 7h1v1h-1z"/></svg>Stop</button><span id="still"></span><time id="clock"></time></div>
+</div>
+<div id="saver" hidden><canvas id="sea" aria-label="A coral reef on a black screen. Fish pass by."></canvas></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
